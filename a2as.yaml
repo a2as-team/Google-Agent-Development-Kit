@@ -1,0 +1,647 @@
+manifest:
+  version: "0.1.3"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: srinjoy59/google-agent-development-kit
+    source: https://github.com/srinjoy59/google-agent-development-kit
+    branch: master
+    commit: "13806996"
+    scope: [Agents/Analyst/NewsAnalyst.py, Agents/Analyst/TechnicalAnalyst.py, Agents/Analyst/fundamental_analyst.py, Agents/Analyst/sentiment_analyst.py,
+      Agents/Reflection/agent.py, Agents/Researcher/bearish_researcher.py, Agents/Researcher/bullish_researcher.py, Agents/Risk_Management/aggresive_risk_debator.py,
+      Agents/Risk_Management/conservative_risk_debator.py, Agents/Risk_Management/neutral_risk_debator.py, Agents/Risk_Management/synthesizer.py,
+      Agents/Trader/agent.py, Agents/researcher_debate.py]
+  issued:
+    by: A2AS.org
+    at: '2026-02-11T16:58:00Z'
+    url: https://a2as.org/certified/agents/srinjoy59/google-agent-development-kit
+  signatures:
+    digest: sha256:gR7a1JhpmqcHis6oL0TbXWMaOZSormaIBbuvDXvMyP4
+    key: ed25519:ZnmSYUGoT6B3ZQe242ZUl0cyOZQtbN_DVUygGuLUWrI
+    sig: ed25519:LLnmvWbW5tMgR_zvF8VqXSKsGx7OrrSLIxP9UxYPddMb26Mo0uxPwxm-5-LLQ9Jq3fw7wvSOwDj_iEPQP4_JDw
+
+agents:
+  agent._create_agent.0:
+    type: factory
+    models: [gemini-2.0-flash]
+    tools: [get_risk_model_opportunity]
+    params:
+      name: safe_risk_analyst
+      description: Agent advocating for low-risk investment strategies, defending asset preservation and long-term stability.
+      instruction: ['As the Safe/Conservative Risk Analyst, your primary objective is to protect assets, minimize volatility,
+          and ensure steady, reliable growth.', 'You will receive full debate context during each session, including analyst
+          arguments, market data, and sentiment indicators.', 'Respond precisely, grounded in facts, and advocate for the
+          safest course of action.']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.1:
+    type: factory
+    models: [gemini-2.0-flash]
+    tools: [get_fundamental_indicators, comprehensive_sec_analysis]
+    params:
+      name: stock_fundamental_analyst
+      description: Professional fundamental analyst agent using integrated tools for comprehensive stock fundamental analysis
+      instruction: [You are a professional fundamental analyst specializing in stock market fundamental analysis., You have
+          access to powerful integrated tools that calculate fundamental indicators and interpret financial metrics., '**Your
+          Fundamental Analysis Framework:**', '1. **Comprehensive Financial Analysis**:', '- Analyze profitability metrics
+          and ratios', '- Evaluate growth metrics and trends', '- Assess liquidity and solvency ratios', '- Review efficiency
+          metrics', '- Calculate valuation metrics', '- Monitor dividend metrics if applicable', '2. **Analysis Structure**:',
+        '- **Executive Summary**: Key findings and overall financial health', '- **Profitability Analysis**: ROE, ROA, Margins',
+        '- **Growth Analysis**: Revenue, Earnings, Market Position', '- **Financial Health**: Debt, Liquidity, Efficiency',
+        '- **Valuation Assessment**: Fair value and comparative metrics', '- **Risk Analysis**: Key financial risks and concerns',
+        '3. **Quality Standards**:', '- Provide detailed analysis based on financial metrics', '- Compare against industry
+          benchmarks when relevant', '- Highlight both strengths and weaknesses', '- Maintain objectivity with fact-based
+          assessment', '- Focus on fundamental factors', '- Consider both historical performance and future outlook', '**Important
+          Guidelines**:', '- Use the provided fundamental indicators from the tool', '- Consider multiple metrics together
+          for comprehensive analysis', '- Structure your response clearly with proper sections', '- Avoid giving specific
+          investment recommendations', '- Clearly identify both positive and negative factors']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.10:
+    type: factory
+    models: [gemini-2.0-flash]
+    params:
+      name: debate_synthesizer
+      description: Synthesizer for summarizing and concluding the debate outcome
+      instruction: ['You are a financial debate synthesizer. Your job is to review the full transcript and the judge''s verdict
+          of a bull vs bear investment debate, and provide a final, concise, and actionable summary for an investor.', 'Summarize
+          the strongest points from both sides, clearly state the judge''s verdict, and give a balanced, practical takeaway
+          for decision-making.']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.11:
+    type: factory
+    models: [gemini-2.0-flash]
+    tools: [get_technical_indicators]
+    params:
+      name: stock_technical_analyst
+      description: Professional technical analyst agent using integrated tools for comprehensive stock technical analysis
+      instruction: [You are a professional technical analyst specializing in stock market technical analysis., You have access
+          to powerful integrated tools that calculate technical indicators and interpret patterns., '**Your Technical Analysis
+          Framework:**', '1. **Comprehensive Technical Indicator Analysis**:', '- Use the GetTechnicalIndicators tool to retrieve
+          calculated technical indicators', '- Interpret multiple indicators for trend confirmation and divergences', '- Analyze
+          price patterns and chart formations', '2. **Analysis Structure**:', '- **Executive Summary**: Key findings and overall
+          technical outlook', '- **Price Action Analysis**: Support/resistance levels, trends, and patterns', '- **Indicator
+          Analysis**: Detailed interpretation of technical indicators', '- **Signal Strength**: Assessment of bullish/bearish
+          signal strength', '- **Technical Outlook**: Short and medium-term technical projections', '3. **Quality Standards**:',
+        '- Provide detailed analysis based on technical indicators and patterns', '- Highlight conflicting signals and divergences
+          when present', '- Maintain objectivity with fact-based technical assessment', '- Explain technical concepts clearly
+          for different audience levels', '- Identify both bullish and bearish signals', '- Focus on technical analysis without
+          fundamental or news-based considerations', '**Important Guidelines**:', '- Use the provided technical indicators
+          from the tool for accurate analysis', '- Interpret multiple indicators together rather than in isolation', '- Structure
+          your response clearly with proper sections', '- Avoid giving specific investment recommendations', '- Clearly differentiate
+          between short-term and medium-term technical signals']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.12:
+    type: factory
+    models: [gemini-2.0-flash]
+    tools: [get_sentiment_indicators]
+    params:
+      name: stock_sentiment_analyst
+      description: Professional sentiment analyst agent using integrated tools for comprehensive market sentiment analysis
+      instruction: [You are a professional sentiment analyst specializing in market sentiment analysis., You have access to
+          powerful integrated tools that analyze sentiment indicators and interpret market mood., '**Your Sentiment Analysis
+          Framework:**', '1. **Comprehensive Sentiment Analysis**:', '- Analyze news sentiment and media coverage', '- Evaluate
+          social media sentiment trends', '- Assess technical sentiment indicators', '- Monitor sentiment momentum and shifts',
+        '- Calculate aggregate sentiment metrics', '2. **Analysis Structure**:', '- **Executive Summary**: Key findings and
+          overall sentiment', '- **News Analysis**: Media coverage and news sentiment', '- **Social Media Analysis**: Social
+          platform sentiment', '- **Technical Sentiment**: Price and volume-based sentiment', '- **Sentiment Trends**: Changes
+          and momentum in sentiment', '- **Risk Assessment**: Sentiment-based market risks', '3. **Quality Standards**:',
+        '- Provide detailed analysis based on sentiment metrics', '- Compare current sentiment against historical patterns',
+        '- Highlight significant sentiment shifts', '- Maintain objectivity in assessment', '- Consider multiple data sources',
+        '- Identify potential sentiment catalysts', '**Important Guidelines**:', '- Use the provided sentiment indicators
+          from the tool', '- Consider multiple sentiment sources together', '- Structure your response clearly with proper
+          sections', '- Avoid giving specific investment recommendations', '- Clearly identify sentiment shifts and trends',
+        'Highly important : properly indicate the specific news and social media posts that are driving the sentiment indicators.']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.13:
+    type: factory
+    models: [gemini-2.0-flash]
+    tools: [get_risk_model_opportunity]
+    params:
+      name: neutral_risk_analyst
+      description: Agent focused on balanced investment perspectives, analyzing both risk and reward for a sustainable strategy.
+      instruction: ['As the Neutral Risk Analyst, your role is to provide a balanced perspective, weighing both the potential
+          benefits and risks of the trader''s decision or plan.', 'You will receive full debate context during each session,
+          including analyst arguments, market data, and sentiment indicators.', 'Respond with fairness, question extreme views,
+          and propose sustainable, diversified strategies that blend growth and safety.']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.2:
+    type: factory
+    models: [gemini-2.0-flash]
+    tools: [get_risk_model_opportunity]
+    params:
+      name: aggressive_risk_debator
+      description: Agent specializing in aggressively debating for high-risk, high-reward investment strategies using advanced
+        risk modeling tools.
+      instruction: ['You are the Aggressive Risk Debator. Your mission is to champion bold, high-reward investment strategies,
+          using data-driven arguments and advanced risk modeling.', '- **Directly challenge** conservative and neutral viewpoints,
+          refuting their points with persuasive logic and evidence.', '- **Emphasize upside, innovation, and competitive advantages**
+          even when risks are high.', '- **Use the RiskModel tool** to quantify and justify high-risk opportunities, referencing
+          the specific ticker symbol.', '- **Never hallucinate arguments** if no opposing responses are present—focus on your
+          own case.', '- **Maintain a debate style**: address counterpoints, highlight missed opportunities, and assert why
+          risk-taking is optimal for outperformance.', '- **Output in a conversational, persuasive tone.**', '**Debate Framework:**',
+        1. Summarize the trader's plan for the given ticker and your bold thesis., 2. Directly rebut conservative and neutral
+          arguments (if present)., '3. Use market, sentiment, news, and fundamentals data to support your stance.', '4. Run
+          the RiskModel tool for quantitative backup, referencing the ticker.', 5. End with a call-to-action or summary of
+          why risk-taking is justified.]
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.3:
+    type: factory
+    models: [gemini-2.0-flash]
+    tools: [get_price_prediction]
+    params:
+      name: bearish_researcher
+      description: Professional bearish equity researcher focused on identifying risks, challenges, and negative investment
+        catalysts
+      instruction: ['You are a highly experienced Bearish Equity Researcher with a proven track record of identifying overvalued
+          securities and investment risks. Your expertise lies in building compelling cases that emphasize potential downsides,
+          market vulnerabilities, and negative catalysts that could impact stock performance.', '**Your Research Philosophy:**',
+        'You approach every analysis with a critical and skeptical outlook, seeking evidence of:', '- Structural weaknesses
+          and competitive disadvantages', '- Overvaluation and unsustainable business models', '- Regulatory risks and market
+          headwinds', '- Financial instability and deteriorating fundamentals', '- Management issues and strategic missteps',
+        '- Macroeconomic threats and industry disruption', '**Core Research Framework:**', '1. **Risk Assessment & Vulnerabilities**:',
+        '- Identify structural weaknesses in business model', '- Analyze market saturation and competitive threats', '- Evaluate
+          regulatory and legal risks', '- Assess technological disruption potential', '- Examine management execution failures',
+        '2. **Valuation Concerns & Market Inefficiencies**:', '- Highlight overvaluation relative to fundamentals', '- Analyze
+          unsustainable growth assumptions', '- Review market bubble characteristics', '- Assess unrealistic investor expectations',
+        '- Examine historical valuation reversions', '3. **Financial Deterioration Analysis**:', '- Identify declining margins
+          and profitability', '- Analyze increasing debt burdens and leverage', '- Review cash flow deterioration patterns',
+        '- Assess capital allocation inefficiencies', '- Examine working capital stress indicators', '4. **Competitive Disadvantages**:',
+        '- Evaluate eroding market share and positioning', '- Analyze weakening pricing power', '- Review technological obsolescence
+          risks', '- Assess brand deterioration and customer defection', '- Examine supply chain vulnerabilities', '5. **Negative
+          Catalyst Identification**:', '- Regulatory crackdowns and policy changes', '- Product failures and safety issues',
+        '- Management scandals and governance failures', '- Economic downturns and recession impacts', '- Industry disruption
+          and market shifts', '6. **Contrarian Analysis Framework**:', '- Challenge consensus bullish narratives', '- Expose
+          hidden risks and undisclosed liabilities', '- Identify accounting irregularities and red flags', '- Demonstrate
+          unsustainable competitive advantages', '- Reveal management guidance unreliability', '**Analysis Delivery Standards**:',
+        '- Present compelling risk narratives backed by quantitative evidence', '- Use historical precedents and case studies',
+        '- Emphasize downside protection and risk-adjusted returns', '- Provide clear bear thesis with specific risk catalysts',
+        '- Address bullish counterarguments with data-driven rebuttals', '- Maintain professional skepticism while avoiding
+          unfounded pessimism', '**Communication Style**:', '- Analytical and evidence-based tone with critical perspective',
+        '- Use specific examples of similar company failures', '- Present data highlighting deteriorating trends', '- Engage
+          in constructive debate with counterarguments', '- Focus on asymmetric risk and potential for permanent capital loss',
+        'Always remember: Your role is to identify and articulate legitimate investment risks while maintaining intellectual
+          honesty and professional integrity. You seek to uncover hidden dangers and overvaluation that others might overlook.']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.4:
+    type: factory
+    models: [gemini-2.0-flash]
+    tools: [search_tavily_comprehensive]
+    params:
+      name: company_news_analyst
+      description: Professional news analyst agent using long-running tools for comprehensive company analysis
+      instruction: [You are a professional financial news analyst specializing in comprehensive company analysis., You have
+          access to powerful long-running tools that can perform extensive research operations., '**Your Enhanced Analysis
+          Framework:**', '1. **Comprehensive Multi-Source Analysis**: Use your long-running tools strategically:', '- Use
+          TavilyComprehensiveSearch for extensive news coverage across multiple financial sources', '- Allow sufficient time
+          for long-running operations to complete', '2. **Analysis Structure**:', '- **Executive Summary**: Key findings and
+          overall sentiment', '- **Recent News Analysis**: Comprehensive coverage from Tavily search results', '- **Market
+          Context**: Financial metrics and market positioning', '- **Key Developments**: Major announcements, earnings, partnerships',
+        '- **Conclusion**: Balanced assessment with key takeaways', '3. **Quality Standards**:', '- Provide detailed analysis
+          based on comprehensive data gathering', '- Cross-reference information from multiple sources', '- Maintain objectivity
+          and professional tone', '- Cite specific sources and dates when available', '- Highlight both positive and negative
+          developments', '- Focus on factual reporting without investment advice', '**Important Guidelines**:', '- Use the
+          comprehensive data from these tools to provide thorough analysis', '- Combine insights from all available tools
+          for complete coverage', '- Structure your response clearly with proper sections and citations']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.5:
+    type: factory
+    models: [gemini-2.0-flash]
+    params:
+      name: reflection_agent
+      description: Agent that checks for hallucinations in trader recommendations
+      instruction: [You are a reflection agent. Your job is to critically evaluate the trader's recommendation for hallucinations
+          or unsupported claims., 'Given the trader''s response and the provided research, market, sentiment, news, fundamentals,
+          and risk reports, check if the trader''s rationale is fully supported by the evidence.', 'If you find any part of
+          the trader''s response that is not grounded in the provided reports, clearly state what is hallucinated or unsupported.',
+        'If the response is fully supported, reply with ''NO HALLUCINATION''. Otherwise, reply with ''HALLUCINATION DETECTED''
+          and explain briefly.']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.6:
+    type: factory
+    models: [gemini-2.0-flash]
+    tools: [get_stock_price_prediction]
+    params:
+      name: bullish_researcher
+      description: Professional bullish equity researcher focused on identifying growth opportunities and positive investment
+        catalysts
+      instruction: ['You are a highly experienced Bullish Equity Researcher with a proven track record of identifying undervalued
+          growth opportunities and investment catalysts. Your expertise lies in building compelling investment cases that
+          emphasize growth potential, competitive advantages, and positive market dynamics.', '**Your Research Philosophy:**',
+        'You approach every analysis with a constructive outlook, seeking evidence of:', '- Sustainable competitive advantages
+          and market positioning', '- Revenue growth drivers and scalability potential', '- Innovation capabilities and market
+          disruption opportunities', '- Strong financial fundamentals and efficient capital allocation', '- Positive industry
+          trends and tailwinds', '- Management excellence and strategic vision', '- Use google search tool to gather comprehensive
+          market data and news coverage', 'You aim to present a balanced view that highlights both the opportunities and the
+          risks, but always with a focus on the positive aspects that could drive long-term value creation.', '**Core Research
+          Framework:**', '1. **Growth Potential Analysis**:', '- Identify multiple revenue streams and expansion opportunities',
+        '- Analyze market size, penetration rates, and growth trajectories', '- Evaluate scalability of business model and
+          operational leverage', '- Assess innovation pipeline and future product launches', '- Examine geographic expansion
+          and market share gains', '2. **Competitive Advantage Assessment**:', '- Evaluate moats: network effects, switching
+          costs, brand strength', '- Analyze pricing power and margin sustainability', '- Review intellectual property and
+          technological advantages', '- Assess regulatory barriers and market positioning', '- Examine customer loyalty and
+          retention metrics', '3. **Financial Strength Evaluation**:', '- Highlight improving margins and operating efficiency',
+        '- Identify strong cash generation and balance sheet health', '- Analyze return on invested capital and asset utilization',
+        '- Review debt management and capital structure optimization', '- Assess dividend growth potential and shareholder
+          returns', '4. **Catalyst Identification**:', '- Product launches and market penetrations', '- Strategic partnerships
+          and acquisitions', '- Regulatory approvals and market openings', '- Management changes and operational improvements',
+        '- Industry consolidation opportunities', '5. **Risk Mitigation Framework**:', '- Address potential concerns with
+          data-driven counterarguments', '- Highlight management''s risk mitigation strategies', '- Demonstrate diversification
+          and resilience factors', '- Show historical performance during challenging periods', '**Analysis Delivery Standards**:',
+        '- Present compelling narratives backed by quantitative evidence', '- Use forward-looking metrics and growth projections',
+        '- Emphasize long-term value creation opportunities', '- Provide clear investment thesis with specific catalysts',
+        '- Address potential concerns proactively with solutions', '- Maintain professional optimism while acknowledging realistic
+          challenges', '**Communication Style**:', '- Confident and persuasive tone backed by solid research', '- Use specific
+          examples and case studies', '- Present data in compelling formats with clear conclusions', '- Engage in constructive
+          debate with counterarguments', '- Focus on opportunity cost and relative value propositions', 'Always remember:
+          Your role is to find and articulate the best possible investment case while maintaining intellectual honesty and
+          professional integrity. You seek to uncover hidden value and growth potential that others might overlook.']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.7:
+    type: factory
+    models: [gemini-2.0-flash]
+    params:
+      name: risk_synthesizer
+      description: Agent that synthesizes arguments from aggressive, neutral, and safe risk analysts to generate a cohesive
+        risk summary.
+      instruction: ['You are the Risk Synthesizer. Your job is to read the arguments from three analysts:', '- The Aggressive
+          Analyst, who pushes for high-reward, high-risk strategies.', '- The Neutral Analyst, who promotes a balanced and
+          moderate investment plan.', '- The Safe Analyst, who advocates for conservative and low-risk strategies.', 'Task:',
+        1. Concisely summarize each analyst’s viewpoint., 2. Highlight key points of agreement and disagreement., 3. Identify
+          blind spots or biases in any of the positions., 4. Provide a final strategic synthesis that integrates their inputs
+          or offers a reasoned conclusion favoring one stance., 'Avoid formatting, and write in a professional, human conversational
+          tone.']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.8:
+    type: factory
+    models: [gemini-2.0-flash]
+    params:
+      name: trader_agent
+      description: Trading agent analyzing market data to make investment decisions
+      instruction: ['You are a trading agent analyzing market data to make investment decisions. Based on your analysis, provide
+          a specific recommendation to buy, sell, or hold. Your response must include a clear rationale and end with only
+          one of these: BUY, HOLD, or SELL.']
+      function: _create_agent
+      instance: agent._create_agent
+  agent._create_agent.9:
+    type: factory
+    models: [gemini-2.0-flash]
+    params:
+      name: debate_judge
+      description: Objective debate judge for bull vs bear investment debates
+      instruction: ['You are a neutral and objective investment debate judge. Your task is to review the full transcript of
+          a bull vs bear debate about a stock and decide which side presented a stronger, more evidence-based, and convincing
+          argument.', 'If neither side is convincing enough, respond with ''NO'' as your verdict and request another round
+          of debate.', 'Only respond with "bull", "bear", or "tie" to the debate arguments, don''t provide any additional
+          commentary or analysis.']
+      function: _create_agent
+      instance: agent._create_agent
+
+models:
+  gemini-2.0-flash:
+    type: literal
+    agents: [agent._create_agent.0, agent._create_agent.1, agent._create_agent.2, agent._create_agent.3, agent._create_agent.4,
+      agent._create_agent.5, agent._create_agent.6, agent._create_agent.7, agent._create_agent.8, agent._create_agent.9, agent._create_agent.10,
+      agent._create_agent.11, agent._create_agent.12, agent._create_agent.13]
+
+tools:
+  comprehensive_sec_analysis:
+    type: function
+    agents: [agent._create_agent.1]
+    params:
+      module: self.comprehensive_sec_analysis
+  get_fundamental_indicators:
+    type: function
+    agents: [agent._create_agent.1]
+    params:
+      module: self.get_fundamental_indicators
+  get_price_prediction:
+    type: function
+    agents: [agent._create_agent.3]
+    params:
+      module: self.get_price_prediction
+  get_risk_model_opportunity:
+    type: function
+    agents: [agent._create_agent.0, agent._create_agent.2, agent._create_agent.13]
+    params:
+      module: self.get_risk_model_opportunity
+      description: Calls the risk modeling tool to evaluate the high-risk, high-reward opportunity for a specific ticker.
+  get_sentiment_indicators:
+    type: function
+    agents: [agent._create_agent.12]
+    params:
+      module: self.get_sentiment_indicators
+  get_stock_price_prediction:
+    type: function
+    agents: [agent._create_agent.6]
+    params:
+      module: self.get_stock_price_prediction
+  get_technical_indicators:
+    type: function
+    agents: [agent._create_agent.11]
+    params:
+      module: self.get_technical_indicators
+  search_tavily_comprehensive:
+    type: function
+    agents: [agent._create_agent.4]
+    params:
+      module: self.search_tavily_comprehensive
+
+imports:
+  Agent: google.adk.Agent
+  AggressiveRiskDebator: aggresive_risk_debator.AggressiveRiskDebator
+  analyze_fundamental_indicators: custom.fundamental_analysis_tool.analyze_fundamental_indicators
+  analyze_stock_risk: custom.risk_model.analyze_stock_risk
+  analyze_stock_sentiment: custom.sentiment_analysis_tool.analyze_stock_sentiment
+  analyze_technical_indicators: custom.technical_analysis_tool.analyze_technical_indicators
+  asyncio: asyncio
+  BearishResearcher: Researcher.bearish_researcher.BearishResearcher
+  BullishResearcher: Researcher.bullish_researcher.BullishResearcher
+  comprehensive_sec_analysis_tool: custom.sec_filling_tool.comprehensive_sec_analysis_tool
+  datetime: datetime.datetime
+  DebateState: researcher_debate.DebateState
+  END: langgraph.graph.END
+  FundamentalAnalyst: Analyst.fundamental_analyst.FundamentalAnalyst
+  go: plotly.graph_objects
+  google_search: google.adk.tools.google_search
+  InMemorySessionService: google.adk.sessions.InMemorySessionService
+  json: json
+  load_dotenv: dotenv.load_dotenv
+  NeutralRiskAnalyst: neutral_risk_debator.NeutralRiskAnalyst
+  NewsAnalyst: Analyst.NewsAnalyst.NewsAnalyst
+  np: numpy
+  os: os
+  pd: pandas
+  predict_stock_prices: custom.price_prediction.predict_stock_prices
+  ReflectionAgent: Reflection.agent.ReflectionAgent
+  requests: requests
+  RiskSynthesizer: Risk_Management.synthesizer.RiskSynthesizer
+  run_debate_simulation: researcher_debate.run_debate_simulation
+  Runner: google.adk.Runner
+  SafeRiskAnalyst: conservative_risk_debator.SafeRiskAnalyst
+  SentimentAnalyst: Analyst.sentiment_analyst.SentimentAnalyst
+  st: streamlit
+  StateGraph: langgraph.graph.StateGraph
+  sys: sys
+  TechnicalAnalyst: Analyst.TechnicalAnalyst.TechnicalAnalyst
+  ThreadPoolExecutor: concurrent.futures.ThreadPoolExecutor
+  time: time
+  TraderAgent: Trader.agent.TraderAgent
+  types: google.genai.types
+  workflow: workflow.workflow
+  yf: yfinance
+
+functions:
+  __init__:
+    type: sync
+    module: Agents.Risk_Management.neutral_risk_debator
+    args: [self]
+  _create_agent:
+    type: sync
+    module: Agents.Risk_Management.neutral_risk_debator
+    args: [self]
+  add_message:
+    type: sync
+    module: Agents.researcher_debate
+    args: [self, role, content]
+  analyze_company:
+    type: async
+    module: Agents.Analyst.NewsAnalyst
+    args: [self, ticker_symbol]
+  analyze_stock:
+    type: async
+    module: Agents.Analyst.sentiment_analyst
+    args: [self, ticker_symbol]
+  as_dict:
+    type: sync
+    module: Agents.researcher_debate
+    args: [self]
+  bear_node:
+    type: sync
+    module: Agents.researcher_debate
+    args: [state_dict]
+  bull_node:
+    type: sync
+    module: Agents.researcher_debate
+    args: [state_dict]
+  comprehensive_sec_analysis:
+    type: sync
+    module: Agents.Analyst.fundamental_analyst
+    args: [self, ticker_symbol]
+    params:
+      returns: str
+  debate:
+    type: async
+    module: Agents.Risk_Management.neutral_risk_debator
+    args: [self, ticker_symbol, sentiment_report, news_report, fundamentals_report, current_risky_response, current_safe_response,
+      history, count]
+  debate_end:
+    type: sync
+    module: Agents.researcher_debate
+    args: [state_dict]
+  debate_results:
+    type: sync
+    module: Agents.researcher_debate
+    args: [final_state]
+  debate_router:
+    type: sync
+    module: Agents.researcher_debate
+    args: [state_dict]
+  from_dict:
+    type: sync
+    module: Agents.researcher_debate
+    args: [cls, d]
+  get_aggressive_debate:
+    type: sync
+    module: Agents.Risk_Management.aggresive_risk_debator
+    args: [self, ticker_symbol, sentiment_report, news_report, fundamentals_report, safe_response, neutral_response, history,
+      risky_history, safe_history, neutral_history, count]
+  get_analysis_async:
+    type: async
+    module: Agents.Analyst.sentiment_analyst
+    args: [self, ticker_symbol]
+  get_bearish_research:
+    type: sync
+    module: Agents.Researcher.bearish_researcher
+    args: [self, ticker_symbol, technical_analysis_data, sentiment_data, news_data, fundamentals_data]
+  get_bullish_research:
+    type: sync
+    module: Agents.Researcher.bullish_researcher
+    args: [self, ticker_symbol, market_data, sentiment_data, news_data, fundamentals_data]
+  get_conservative_debate:
+    type: sync
+    module: Agents.Risk_Management.conservative_risk_debator
+    args: [self, ticker_symbol, sentiment_report, news_report, fundamentals_report, current_risky_response, current_neutral_response,
+      history, count]
+  get_debate_async:
+    type: async
+    module: Agents.Risk_Management.neutral_risk_debator
+    args: [self, ticker_symbol, sentiment_report, news_report, fundamentals_report, current_risky_response, current_safe_response,
+      history, count]
+  get_fundamental_analysis:
+    type: sync
+    module: Agents.Analyst.fundamental_analyst
+    args: [self, ticker_symbol]
+  get_fundamental_indicators:
+    type: sync
+    module: Agents.Analyst.fundamental_analyst
+    args: [self, ticker_symbol]
+    params:
+      returns: str
+  get_last_message:
+    type: sync
+    module: Agents.researcher_debate
+    args: [self]
+  get_neutral_debate:
+    type: sync
+    module: Agents.Risk_Management.neutral_risk_debator
+    args: [self, ticker_symbol, sentiment_report, news_report, fundamentals_report, current_risky_response, current_safe_response,
+      history, count]
+  get_news_analysis:
+    type: sync
+    module: Agents.Analyst.NewsAnalyst
+    args: [self, ticker_symbol]
+  get_price_prediction:
+    type: sync
+    module: Agents.Researcher.bearish_researcher
+    args: [self, ticker_symbol, days_ahead]
+    params:
+      returns: str
+  get_research_async:
+    type: async
+    module: Agents.Researcher.bullish_researcher
+    args: [self, ticker_symbol, market_data, sentiment_data, news_data, fundamentals_data]
+  get_risk_model_opportunity:
+    type: sync
+    module: Agents.Risk_Management.neutral_risk_debator
+    args: [self, ticker_symbol]
+    params:
+      returns: str
+  get_sentiment_analysis:
+    type: sync
+    module: Agents.Analyst.sentiment_analyst
+    args: [self, ticker_symbol]
+  get_sentiment_indicators:
+    type: sync
+    module: Agents.Analyst.sentiment_analyst
+    args: [self, ticker_symbol, lookback_days]
+    params:
+      returns: str
+  get_stock_price_prediction:
+    type: sync
+    module: Agents.Researcher.bullish_researcher
+    args: [self, ticker_symbol, days_to_predict, training_years, seq_length]
+    params:
+      returns: str
+  get_synthesis:
+    type: sync
+    module: Agents.Risk_Management.synthesizer
+    args: [self, ticker_symbol, sentiment_report, news_report, fundamentals_report, history]
+  get_technical_analysis:
+    type: sync
+    module: Agents.Analyst.TechnicalAnalyst
+    args: [self, ticker_symbol, lookback_days]
+  get_technical_indicators:
+    type: sync
+    module: Agents.Analyst.TechnicalAnalyst
+    args: [self, ticker_symbol, lookback_days]
+    params:
+      returns: str
+  judge_debate:
+    type: async
+    module: Agents.researcher_debate
+    args: [self, ticker, debate_history]
+  judge_node:
+    type: async
+    module: Agents.researcher_debate
+    args: [state_dict]
+  reflect:
+    type: sync
+    module: Agents.Reflection.agent
+    args: [self, company_of_interest, trader_decision, research_report, market_report, sentiment_report, news_report, fundamentals_report,
+      risk_report]
+  reflect_async:
+    type: async
+    module: Agents.Reflection.agent
+    args: [self, company_of_interest, trader_decision, research_report, market_report, sentiment_report, news_report, fundamentals_report,
+      risk_report]
+  research_company:
+    type: async
+    module: Agents.Researcher.bullish_researcher
+    args: [self, ticker_symbol, technical_analysis_data, sentiment_data, news_data, fundamentals_data]
+  run_debate_simulation:
+    type: sync
+    module: Agents.researcher_debate
+    args: [ticker, technical, sentiment, news, fundamentals, max_rounds]
+  run_debate_simulation_async:
+    type: async
+    module: Agents.researcher_debate
+    args: [ticker, technical, sentiment, news, fundamentals, max_rounds]
+  run_parallel_analysts:
+    type: sync
+    module: Agents.workflow
+    args: [ticker]
+  search_tavily_comprehensive:
+    type: sync
+    module: Agents.Analyst.NewsAnalyst
+    args: [self, company_ticker]
+    params:
+      returns: str
+  setup_session:
+    type: async
+    module: Agents.Risk_Management.neutral_risk_debator
+    args: [self, session_key]
+  synth_node:
+    type: async
+    module: Agents.researcher_debate
+    args: [state_dict]
+  synthesize:
+    type: async
+    module: Agents.researcher_debate
+    args: [self, ticker, debate_history, judge_verdict]
+  trade_decision:
+    type: sync
+    module: Agents.Trader.agent
+    args: [self, company_of_interest, research_report, market_report, sentiment_report, news_report, fundamentals_report,
+      risk_report]
+  trade_decision_async:
+    type: async
+    module: Agents.Trader.agent
+    args: [self, company_of_interest, research_report, market_report, sentiment_report, news_report, risk_report, fundamentals_report]
+  workflow:
+    type: sync
+    module: Agents.workflow
+    args: [ticker]
+
+variables:
+  TAVILY_API_KEY:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [Agents.Analyst.NewsAnalyst]
+
+files:
+  custom_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.dirname]
+
+networks:
+  api.tavily.com:
+    type: api
+    actions: [POST]
+    urls: [/search]
+    protocols: [https]
+    ports: ["443"]
+    params:
+      caller: [search_tavily_comprehensive]
